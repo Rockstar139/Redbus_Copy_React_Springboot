@@ -2,11 +2,19 @@ import styles from "../css/Header.module.css";
 import { FaList } from "react-icons/fa";
 import { IoHelpCircleOutline } from "react-icons/io5";
 import { RiAccountCircleLine } from "react-icons/ri";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
+import config from "../config";
+import { useSelector } from "react-redux";
 
 const Header = () => {
+  const location = useLocation();
+  
+  const page = config.getPath();
+  let prevPage = useSelector(store=>store.prevPage);
+  prevPage = (page=="bus"|| page=="train")?page:prevPage;
+  
   return (
-    <header className={styles.header}>
+    <header className={[styles.header, page!= "search"?styles.headerSticky:""].join(" ")}>
       <div className={styles.header_div}>
         <Link to="/" className={styles.redbusLogo} aria-label="redBus logo">
           <img
@@ -28,18 +36,18 @@ const Header = () => {
                 aria-label="Bus tickets"
               >
                 <img
-                  className={styles.imgIcon}
+                  className={prevPage=="train"?styles.imgBlackIcon:styles.imgIcon}
                   src="bus-icon.png"
                   alt="Online Bus Tickets Booking"
                   title="Online Bus Tickets Booking"
                   width="30"
                   height="20"
                 />
-                <span className={styles.imgText}>Bus tickets</span>
+                <span className={prevPage=="train"?styles.imgBlackText:styles.imgText}>Bus tickets</span>
               </Link>
             </li>
             <li className={styles.liLeft}>
-              <Link to="/"
+              <Link to="/train"
                 className={styles.aLeft}
                 aria-selected="true"
                 aria-posinset="2"
@@ -48,14 +56,14 @@ const Header = () => {
                 aria-current="page"
               >
                 <img
-                  className={styles.imgIcon}
+                  className={prevPage=="bus"?styles.imgBlackIcon:styles.imgIcon}
                   src="train-icon.svg"
                   alt="Train tickets"
                   title="Online Train Tickets Booking"
                   width="30"
                   height="20"
                 />
-                <span className={styles.imgText}>Train tickets</span>
+                <span className={prevPage=="bus"?styles.imgBlackText:styles.imgText}>Train tickets</span>
               </Link>
             </li>
           </ul>
@@ -69,7 +77,7 @@ const Header = () => {
               </Link>
             </li>
             <li className={styles.navItem}>
-              <Link to="/" className={styles.navOption} aria-label="Help">
+              <Link to="/help" className={styles.navOption} aria-label="Help">
                 <IoHelpCircleOutline className={styles.navRIcon} />
                 Help
               </Link>
