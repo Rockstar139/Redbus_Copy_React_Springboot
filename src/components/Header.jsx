@@ -83,7 +83,7 @@ const Header = () => {
               </Link>
             </li>
             <li className={styles.navItem}>
-              <Link to="/" className={styles.navOption} aria-label="Account">
+              <Link to="/account" className={styles.navOption} aria-label="Account">
                 <RiAccountCircleLine className={styles.navRIcon} />
                 Account
               </Link>

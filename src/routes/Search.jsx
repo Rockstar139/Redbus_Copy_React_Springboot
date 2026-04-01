@@ -15,7 +15,8 @@ const Search = () => {
   const localSearchValue = page === "bus" ? busState : trainState;
   ///over
   const dispatch = useDispatch();
-  const { data, loading, error } = useSelector((store) => store.results);
+  const { data } = useSelector((store) => store.results);
+   const loading = useSelector((store) => store.loading);
 
   
   const [filter, setFilter] = useState(localSearchValue);
@@ -44,7 +45,7 @@ const Search = () => {
       {loading == true ? (
         <LoadingSpinner />
       ) : noOfResults >= 1 ? (
-        <SearchResults data={data} />
+        <SearchResults page={page} data={data} />
       ) : (
         <NotFound />
       )}

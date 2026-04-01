@@ -10,8 +10,9 @@ import {
   busStateActions,
   trainStateActions,
   prevPageActions,
-} from "../store/state";
+} from "../store/stateSlice";
 import { useDispatch } from "react-redux";
+import { formatDateYYYYMMDD, formatDateDDMMMYYY } from "../utils/date";
 
 const SearchBar = ({noOfResults,search,localSearchValue,page}) => {
   
@@ -129,8 +130,8 @@ const SearchBar = ({noOfResults,search,localSearchValue,page}) => {
                       className={`form-control ${styles.control} ${isDateOfJourney == true ? "is-invalid" : ""}`}
                       id="dateOfJourney"
                       placeholder="Journey Date"
-                      min={config.formatDateYYYYMMDD("")}
-                      max={config.formatDateYYYYMMDD(maxDate)}
+                      min={formatDateYYYYMMDD(new Date())}
+                      max={formatDateYYYYMMDD(maxDate)}
                       value={newDate}
                       ref={dateOfJourney}
                       onChange={(e) => setDate(e.target.value)}
@@ -147,7 +148,7 @@ const SearchBar = ({noOfResults,search,localSearchValue,page}) => {
                       style={{ display: "block" }}
                       onClick={handleDateFocus}
                     >
-                      <p>{config.formatDateDDMMMYYY(newDate)}</p>
+                      <p>{formatDateDDMMMYYY(newDate)}</p>
                     </div>
                   </div>
                 </div>

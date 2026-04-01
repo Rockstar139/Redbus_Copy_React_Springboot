@@ -11,7 +11,7 @@ const SearchResultCard = ({ result }) => {
           <div className="row">
             <div className="col-12">
               <span className={`badge text-bg-secondary ${styles.badge}`}>
-                {result.isDirect == true ? "Direct Bus" : "Indirect Bus"}
+                {result.isDirect == true ? "Direct" : "Indirect"}
               </span>
             </div>
           </div>
@@ -56,7 +56,7 @@ const SearchResultCard = ({ result }) => {
             {" "}
             <div className="col-8">
               {result.tags.length > 0
-                ? result.tags
+                ? JSON.parse(result.tags)
                     .slice(0, 4)
                     .map((result) => (
                       <span key={result} className={`badge text-bg-secondary ${styles.tag}`}>

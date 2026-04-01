@@ -6,11 +6,12 @@ import { FaCalendarAlt } from "react-icons/fa";
 import config from "../config";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
+import { formatDateYYYYMMDD, formatDateDDMMMYYY } from "../utils/date";
 import {
   busStateActions,
   trainStateActions,
   prevPageActions,
-} from "../store/state";
+} from "../store/stateSlice";
 
 const SearchHome = () => {
   const page = config.getPath();
@@ -128,8 +129,8 @@ const SearchHome = () => {
                       className={`form-control ${styles.control} ${isDateOfJourney == true ? "is-invalid" : ""}`}
                       id="dateOfJourney"
                       placeholder="Journey Date"
-                      min={config.formatDateYYYYMMDD("")}
-                      max={config.formatDateYYYYMMDD(maxDate)}
+                      min={formatDateYYYYMMDD(new Date())}
+                      max={formatDateYYYYMMDD(maxDate)}
                       value={newDate}
                       ref={dateOfJourney}
                       onChange={(e) => setDate(e.target.value)}
@@ -146,7 +147,7 @@ const SearchHome = () => {
                       style={{ display: "block" }}
                       onClick={handleDateFocus}
                     >
-                      <p>{config.formatDateDDMMMYYY(newDate)}</p>
+                      <p>{formatDateDDMMMYYY(newDate)}</p>
                     </div>
                   </div>
                 </div>
